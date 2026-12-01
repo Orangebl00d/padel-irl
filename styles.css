@@ -367,6 +367,7 @@ h1 {
 .night,
 .fee,
 .note,
+.sponsor,
 .partners {
   padding: 72px var(--gutter);
 }
@@ -628,6 +629,62 @@ h1 {
   font-weight: 750;
   font-size: 20px;
   color: var(--ink);
+}
+
+/* ---------- Presenting sponsor ---------- */
+
+.sponsor {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+  border-top: 3px solid var(--ink);
+}
+
+.sponsor h2 {
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sponsor-mark a {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.sponsor-mark img {
+  width: clamp(190px, 28vw, 280px);
+  height: auto;
+}
+
+.sponsor-copy {
+  max-width: 56ch;
+}
+
+.sponsor-copy ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.sponsor-copy li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.sponsor-copy b {
+  font-stretch: 112%;
+  font-weight: 750;
+}
+
+@media (min-width: 760px) {
+  .sponsor {
+    grid-template-columns: minmax(220px, 1fr) 2fr;
+    gap: 48px;
+  }
 }
 
 /* ---------- Partners and footer ---------- */
