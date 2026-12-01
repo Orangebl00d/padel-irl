@@ -17,19 +17,19 @@
   <meta property="og:image:alt" content="Padel IRL, set either side of the net on a blue padel court with AUSTIN painted at both ends.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="Padel IRL, set either side of the net on a blue padel court with AUSTIN painted at both ends.">
-  <meta name="theme-color" content="#f2ede2">
+  <meta name="theme-color" content="#04070f">
   <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/icon.png" sizes="512x512" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <header class="masthead">
     <a class="brand" href="./">
-      <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" fill="#1d4f9f"/><path d="M0 17H64M0 47H64M32 17V47" fill="none" stroke="#f2ede2" stroke-width="3.5"/><path d="M0 32H64" stroke="#0c2552" stroke-width="5.5"/></svg>
+      <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" fill="#1d4f9f"/><path d="M0 17H64M0 47H64M32 17V47" fill="none" stroke="#f4f5f2" stroke-width="3.5"/><path d="M0 32H64" stroke="#0c2552" stroke-width="5.5"/></svg>
       <span>Padel IRL</span>
     </a>
     <a class="title-sponsor" href="https://siuxpadel.com" target="_blank" rel="noopener noreferrer">
@@ -39,38 +39,27 @@
   </header>
 
   <main>
-    <section class="court" aria-labelledby="hook">
-      <div class="court-lines" aria-hidden="true">
-        <span class="net"></span>
-        <span class="service service-a"></span>
-        <span class="service service-b"></span>
-        <span class="centre"></span>
-      </div>
-      <div class="court-paint" aria-hidden="true">
-        <span class="paint-a">Austin</span>
-        <span class="paint-b">Austin</span>
+    <section class="hero" aria-labelledby="hook">
+      <div class="hero-top">
+        <picture class="hero-art">
+          <source media="(min-width: 760px)" srcset="assets/hero-wide-1600.jpg 1600w, assets/hero-wide-2880.jpg 2880w" sizes="100vw">
+          <img src="assets/hero-tall-750.jpg" srcset="assets/hero-tall-750.jpg 750w, assets/hero-tall-1500.jpg 1500w" sizes="100vw" width="1500" height="1250" fetchpriority="high" alt="A rendering of a blue padel court under floodlights at night. AUSTIN is painted on the turf at both ends and the Siux logo is on the back glass.">
+        </picture>
+        <h1 id="hook"><span>You get</span> <span>drafted.</span></h1>
       </div>
 
-      <div class="court-inner">
-        <p class="paint-top" aria-hidden="true">Austin</p>
-
-        <div class="hook">
-          <h1 id="hook">You get drafted.</h1>
-          <p class="lede">Padel IRL is a team league for Austin players rated about 3.5 to 4.5 on Playtomic. Men and women both play. If your rating fits, you're in.</p>
-        </div>
-
-        <div class="join" id="join">
+      <div class="join" id="join">
+        <p class="lede">Padel IRL is a team league for Austin players rated about 3.5 to 4.5 on Playtomic. Men and women both play. If your rating fits, you're in.</p>
+        <div class="join-facts">
           <p class="facts">Six captains draft six teams of six on Thursday, January 7, at Padel Society. Five Saturday rounds follow at clubs around Austin, then an all-day final in June.</p>
           <p class="price">$55 a player, plus $15 or $30 a session for court time.</p>
+        </div>
+        <div class="join-act">
           <!-- When the WhatsApp group exists: put its invite link in href, change the label to
                "Join the WhatsApp group", and keep the email address in the small print. -->
           <a class="button" id="join-button" href="mailto:brookswiley@gmail.com?subject=Put%20me%20down&amp;body=Name%3A%20%0AHome%20club%3A%20%0APlaytomic%20level%3A%20%0AWould%20captain%20%28yes%20or%20no%29%3A%20%0ASub%20only%20%28yes%20or%20no%29%3A%20%0A%0APut%20me%20down%20for%20the%20Austin%20pilot.">Email Brooks to get on the list</a>
           <p class="fine">It opens an email with five quick questions. No mail app? Write to <a href="mailto:brookswiley@gmail.com">brookswiley@gmail.com</a>.</p>
         </div>
-
-        <figure class="court-photo">
-          <img src="assets/kit-720.jpg" srcset="assets/kit-720.jpg 720w, assets/kit-1280.jpg 1280w" sizes="(min-width: 1180px) 35vw, (min-width: 760px) 45vw, 100vw" width="720" height="1125" alt="A padel racket, sunglasses, a can of balls and a Padel Society water bottle on a patio chair.">
-        </figure>
       </div>
     </section>
 
@@ -93,17 +82,17 @@
         <p>Draft night, five rounds, then finals. With six teams, every team meets every other team once. The rounds move around Austin's clubs, weather permitting, and start times are still to come.</p>
       </div>
       <ol class="strip">
-        <li><span class="what">Draft</span><time datetime="2027-01-07"><span class="d">7</span><span class="m">Jan</span></time></li>
-        <li><span class="what">Round 1</span><time datetime="2027-01-16"><span class="d">16</span><span class="m">Jan</span></time></li>
-        <li><span class="what">Round 2</span><time datetime="2027-02-13"><span class="d">13</span><span class="m">Feb</span></time></li>
-        <li><span class="what">Round 3</span><time datetime="2027-03-13"><span class="d">13</span><span class="m">Mar</span></time></li>
-        <li><span class="what">Round 4</span><time datetime="2027-04-17"><span class="d">17</span><span class="m">Apr</span></time></li>
-        <li><span class="what">Round 5</span><time datetime="2027-05-15"><span class="d">15</span><span class="m">May</span></time></li>
-        <li><span class="what">Finals</span><span class="when"><span class="d">Sat</span><span class="m">Jun</span></span></li>
+        <li><span class="what">Draft</span><time datetime="2027-01-07"><span class="d">7</span><span class="m">Jan</span><span class="w">Thursday</span></time></li>
+        <li><span class="what">Round 1</span><time datetime="2027-01-16"><span class="d">16</span><span class="m">Jan</span><span class="w">Saturday</span></time></li>
+        <li><span class="what">Round 2</span><time datetime="2027-02-13"><span class="d">13</span><span class="m">Feb</span><span class="w">Saturday</span></time></li>
+        <li><span class="what">Round 3</span><time datetime="2027-03-13"><span class="d">13</span><span class="m">Mar</span><span class="w">Saturday</span></time></li>
+        <li><span class="what">Round 4</span><time datetime="2027-04-17"><span class="d">17</span><span class="m">Apr</span><span class="w">Saturday</span></time></li>
+        <li><span class="what">Round 5</span><time datetime="2027-05-15"><span class="d">15</span><span class="m">May</span><span class="w">Saturday</span></time></li>
+        <li><span class="what">Finals</span><span class="when"><span class="d">Sat</span><span class="m">Jun</span><span class="w">Date to come</span></span></li>
       </ol>
       <div class="season-notes">
         <p>Draft night is at Padel Society. Every registered player is invited, and you find out your team that night.</p>
-        <p>Finals are an all-day Saturday bracket in June, date to come. Seeds 3 to 6 play first, and the top two seeds get a bye.</p>
+        <p>Finals are an all-day Saturday bracket in June. Seeds 3 to 6 play first, and the top two seeds get a bye.</p>
       </div>
     </section>
 
@@ -126,7 +115,7 @@
     <section class="night" aria-labelledby="night-h">
       <h2 id="night-h">What a Saturday looks like</h2>
       <figure class="night-fig">
-        <img src="assets/match-night.svg" width="1296" height="554" loading="lazy" alt="Three padel courts side by side at night under floodlights. On each court a pair in black faces a pair in white across the net.">
+        <img src="assets/match-night.svg" width="1296" height="554" loading="lazy" alt="Three padel courts side by side under floodlights. On each court a pair in black faces a pair in white across the net.">
         <figcaption>One fixture. Your six in black, their six in white, on three courts at once.</figcaption>
       </figure>
       <div class="night-copy">
@@ -141,16 +130,16 @@
       <h2 id="fee-h"><span class="visually-hidden">League fee: </span>$55</h2>
       <div class="fee-copy">
         <p>That's the league fee for the season. It covers draft night, finals day and new balls for every line.</p>
-        <p>Court time you pay to the host club on the night: $15 or $30 a session, depending on the club. Five rounds come to $75 to $150.</p>
+        <p>Court time you pay to the host club on the day: $15 or $30 a session, depending on the club. Five rounds come to $75 to $150.</p>
         <p>Make every match you're in the lineup for and $10 comes off next season. The league is not-for-profit.</p>
-        <p class="subs">With six on a team, every absence needs a sub. If you can't commit to the season, <a href="mailto:brookswiley@gmail.com?subject=Sub%20list%3A%20Padel%20IRL&amp;body=Name%3A%20%0AHome%20club%3A%20%0APlaytomic%20level%3A%20">email Brooks to join the sub list</a>. Subs pay the host club's court fee on nights they play.</p>
+        <p class="subs">With six on a team, every absence needs a sub. If you can't commit to the season, <a href="mailto:brookswiley@gmail.com?subject=Sub%20list%3A%20Padel%20IRL&amp;body=Name%3A%20%0AHome%20club%3A%20%0APlaytomic%20level%3A%20">email Brooks to join the sub list</a>. Subs pay the host club's court fee on the days they play.</p>
       </div>
     </section>
 
     <section class="note" aria-labelledby="note-h">
       <h2 id="note-h" class="visually-hidden">From the commissioner</h2>
+      <p class="note-lead">I wanted a league where you don't pick your team, so a Saturday turns into new partners and new rivals.</p>
       <div class="note-copy">
-        <p>I wanted a league where you don't pick your team, so a Saturday turns into new partners and new rivals.</p>
         <p>I co-founded Major League Pickleball and was DUPR's first CEO, so I've built a draft league and a rating system before. This one is smaller on purpose, 36 players in one city.</p>
         <p>This season is Austin only.</p>
         <p class="signed"><span class="name">Brooks Wiley</span><span>Commissioner</span></p>
@@ -159,17 +148,19 @@
 
     <section class="partners" aria-labelledby="partners-h">
       <h2 id="partners-h">Clubs and partners</h2>
-      <p>If your club could host a match night, or your company wants to sponsor the season alongside Siux, write to Brooks.</p>
-      <a class="button" href="mailto:brookswiley@gmail.com?subject=Padel%20IRL%3A%20clubs%20and%20partners">Email Brooks<span class="visually-hidden"> about hosting or sponsoring</span></a>
+      <div class="partners-copy">
+        <p>If your club could host a match day, or your company wants to sponsor the season alongside Siux, write to Brooks.</p>
+        <a class="button" href="mailto:brookswiley@gmail.com?subject=Padel%20IRL%3A%20clubs%20and%20partners">Email Brooks<span class="visually-hidden"> about hosting or sponsoring</span></a>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" fill="#1d4f9f"/><path d="M0 17H64M0 47H64M32 17V47" fill="none" stroke="#f2ede2" stroke-width="3.5"/><path d="M0 32H64" stroke="#0c2552" stroke-width="5.5"/></svg>
+    <svg class="mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" fill="#1d4f9f"/><path d="M0 17H64M0 47H64M32 17V47" fill="none" stroke="#f4f5f2" stroke-width="3.5"/><path d="M0 32H64" stroke="#0c2552" stroke-width="5.5"/></svg>
     <p>Padel IRL, Austin, Texas. IRL means in real life. Title sponsor: Siux.</p>
     <p><a href="mailto:brookswiley@gmail.com">brookswiley@gmail.com</a></p>
   </footer>
 
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

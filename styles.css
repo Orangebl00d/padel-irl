@@ -1,23 +1,27 @@
 /* Padel IRL.
-   Ink and bone, with court: the blue of a padel court seen from above.
-   Marigold is used only where you act.
+   A court at night: night sky, court blue, the white of the lines.
+   Marigold is used only where you act. Siux's band is plain black and white,
+   which are Siux's own colours.
    One family, Archivo, set wide for headlines and narrow for dates, like a
-   scoreboard. Photos are real and shown plain: no frames, shadows or tilt. */
+   scoreboard. The hero is a rendering of a real-size court, not a photo. */
 
 :root {
-  --ink: #111111;
-  --ink-soft: #55504a;
-  --bone: #f2ede2;
-  --card: #fbf8f1;
-  --rule: #d7cfbe;
+  --night: #04070f;
+  --ink: #0d1017;
+  --ink-soft: #4d5360;
+  --line: #f4f5f2;
+  --paper: #f4f5f2;
+  --pale: #e6eaf0;
+  --rule: #c9ced8;
   --court: #1d4f9f;
-  --court-line: rgba(238, 242, 250, 0.5);
-  --net: rgba(9, 24, 58, 0.55);
+  --court-deep: #143a78;
   --marigold: #f2a30f;
   --marigold-deep: #d98c00;
-  --pen: #1f3a93;
   --text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --gutter: clamp(20px, 5vw, 64px);
+  --wrap: 1560px;
+  /* Side padding that keeps content inside --wrap on very wide screens. */
+  --pad: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
 }
 
 *,
@@ -33,7 +37,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bone);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--text);
   font-size: 18px;
@@ -56,20 +60,23 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Ink rings on the light sections, marigold on the court and the dark ones. */
+/* Ink rings on the light sections, marigold on the dark ones. */
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
-.court :focus-visible,
+.masthead :focus-visible,
+.hero :focus-visible,
+.sponsor :focus-visible,
+.night :focus-visible,
 .partners :focus-visible,
 .foot :focus-visible {
   outline-color: var(--marigold);
 }
 
-.court .button:focus-visible {
-  outline-color: var(--bone);
+.join .button:focus-visible {
+  outline-color: var(--line);
 }
 
 .nowrap {
@@ -100,24 +107,27 @@ p {
   text-wrap: pretty;
 }
 
-/* ---------- Masthead ---------- */
+/* ---------- Masthead ----------
+   Phones: a night bar above the picture. Wider: laid over the picture's sky. */
 
 .masthead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px var(--gutter);
+  gap: 12px;
+  padding: 14px var(--pad);
+  background: var(--night);
+  color: var(--line);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
   font-stretch: 112%;
   font-weight: 700;
-  font-size: 19px;
+  font-size: 17px;
 }
 
 .mark {
@@ -128,210 +138,131 @@ p {
 .title-sponsor {
   display: block;
   margin-right: auto;
-  padding-left: 16px;
-  border-left: 2px solid var(--ink);
+  padding-left: 12px;
+  border-left: 2px solid rgba(244, 245, 242, 0.7);
 }
 
+/* The logo file is black on clear. Inverted, it is white on the dark bar. */
 .title-sponsor img {
   width: auto;
-  height: 30px;
+  height: 24px;
+  filter: invert(1);
 }
 
 .masthead-link {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
   text-decoration-color: var(--marigold);
   text-decoration-thickness: 3px;
 }
 
-/* ---------- The court ---------- */
+/* ---------- Hero ---------- */
 
-.court {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--court);
-  color: var(--bone);
-  isolation: isolate;
+.hero {
+  background: var(--night);
+  color: var(--line);
 }
 
-/* Turf grain over the lines and the paint, so they read as painted on. */
-.court::before {
+.hero-top {
+  position: relative;
+}
+
+.hero-art {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+}
+
+/* The foot of the picture fades into the night, so the headline has ground to sit on. */
+.hero-top::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.22;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* The lines of a padel court from above: the net, both service lines and the
-   centre service line. Wide screens only. The photo fills the far half. */
-.court-lines {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.court-lines span {
-  position: absolute;
-  background: var(--court-line);
-}
-
-.court-lines .net {
-  left: 50%;
-  top: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  width: 6px;
-  transform: translateX(-50%);
-  background: var(--net);
-}
-
-.service {
-  top: 0;
-  bottom: 0;
-  width: 3px;
-}
-
-.service-a {
-  left: 15.25%;
-}
-
-.service-b {
-  left: 84.75%;
-}
-
-.centre {
-  left: 15.25%;
-  right: 50%;
-  top: 50%;
-  height: 3px;
-}
-
-/* AUSTIN, painted behind the baselines the way a tournament paints its name.
-   Wide screens paint both back zones. Smaller screens paint the far end only. */
-.court-paint {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+  z-index: 1;
+  height: 42%;
+  background: linear-gradient(to top, var(--night) 10%, rgba(4, 7, 15, 0));
   pointer-events: none;
 }
 
-.court-paint span,
-.paint-top {
-  font-stretch: 112%;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--bone);
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  animation: lights-on 1.5s ease-out both;
 }
 
-/* Sized by the window's height too, so the whole word stays on the first screen. */
-.court-paint span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 15.25%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 56px 0;
-  writing-mode: vertical-rl;
-  font-size: min(10vw, 150px, (100vh - 150px) / 5);
+/* The floodlights come on. Once, on load. */
+@keyframes lights-on {
+  0% { filter: brightness(0.18); }
+  9% { filter: brightness(0.85); }
+  15% { filter: brightness(0.3); }
+  24% { filter: brightness(1.08); }
+  100% { filter: brightness(1); }
 }
 
-/* Turned to read upward, so its start sits at the bottom: push it to the top. */
-.court-paint .paint-a {
-  left: 0;
-  justify-content: flex-end;
-  transform: rotate(180deg);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-art img {
+    animation: none;
+  }
 }
 
-.court-paint .paint-b {
-  right: 0;
-}
-
-.paint-top {
-  grid-area: paint;
-  position: relative;
-  z-index: -2;
-  margin: -24px calc(-1 * var(--gutter)) 0;
-  padding: 0 var(--gutter) 18px;
-  border-bottom: 3px solid var(--court-line);
-  text-align: center;
-  font-size: min(17vw, 140px);
-}
-
-.court-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "paint"
-    "hook"
-    "join"
-    "photo";
-  gap: 40px;
-  padding: 56px var(--gutter) 0;
-}
-
-.hook {
-  grid-area: hook;
-  position: relative;
-}
-
-/* Phones: the net runs across the court between the pitch and the sign-up. */
-.hook::after {
-  content: "";
-  position: absolute;
-  left: -100vw;
-  right: -100vw;
-  bottom: -23px;
-  z-index: -2;
-  height: 6px;
-  background: var(--net);
-}
-
+/* Phones: the headline sits on the dark ground at the foot of the picture. */
 h1 {
+  position: relative;
+  z-index: 2;
+  margin-top: -0.95em;
+  padding: 0 var(--pad) 22px;
   font-stretch: 125%;
   font-weight: 900;
-  font-size: clamp(3.1rem, 12vw, 6rem);
-  line-height: 0.9;
+  font-size: clamp(2.75rem, 13.2vw, 4.4rem);
+  line-height: 0.88;
   letter-spacing: -0.03em;
+  text-shadow: 0 2px 28px rgba(4, 7, 15, 0.9);
+}
+
+h1 span {
+  display: block;
+}
+
+/* The sign-up bar, in court blue, straight under the picture. */
+.join {
+  display: grid;
+  gap: 16px;
+  padding: 26px var(--pad) 32px;
+  background: var(--court);
 }
 
 .lede {
-  margin-top: 24px;
-  max-width: 40ch;
-  font-size: clamp(18px, 2vw, 21px);
+  font-size: clamp(17px, 1.5vw, 20px);
   line-height: 1.5;
 }
 
-/* ---------- Put your name down ---------- */
-
-.join {
-  grid-area: join;
-  max-width: 34rem;
-}
-
 .facts {
+  font-size: 16px;
   line-height: 1.5;
 }
 
 .price {
-  margin-top: 10px;
+  margin-top: 8px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .button {
   display: inline-block;
-  margin-top: 18px;
-  padding: 12px 20px;
+  white-space: nowrap;
+  padding: 13px 22px;
   border: 2px solid transparent;
   border-radius: 6px;
   background: var(--marigold);
-  color: var(--ink);
+  color: #111;
   font: inherit;
   font-weight: 750;
   font-size: 17px;
@@ -345,10 +276,10 @@ h1 {
 
 .fine {
   margin-top: 12px;
-  max-width: 44ch;
+  max-width: 40ch;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(242, 237, 226, 0.9);
+  color: rgba(244, 245, 242, 0.92);
 }
 
 .subs a,
@@ -358,302 +289,14 @@ h1 {
   text-decoration-thickness: 2px;
 }
 
-/* The kit photo. Phones: full width under the sign-up, running off the court. */
-.court-photo {
-  grid-area: photo;
-  margin: 0 calc(-1 * var(--gutter));
-}
-
-.court-photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 50%;
-}
-
-/* ---------- Sections below the court ---------- */
-
-.season,
-.draft,
-.night,
-.fee,
-.note,
-.partners {
-  padding: 72px var(--gutter);
-}
-
-.season h2,
-.draft h2,
-.night h2,
-.partners h2 {
-  font-stretch: 125%;
-  font-size: clamp(32px, 4.6vw, 52px);
-}
-
-.season-head {
-  display: grid;
-  gap: 18px;
-  max-width: 1180px;
-}
-
-.season-head p {
-  max-width: 62ch;
-}
-
-/* The season on one strip: seven dates under one ink rule. Phones stack them. */
-.strip {
-  display: grid;
-  max-width: 1180px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 3px solid var(--ink);
-}
-
-.strip li {
-  display: grid;
-  grid-template-columns: 6.4rem 1fr;
-  align-items: baseline;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.strip .what {
-  order: 2;
-  font-stretch: 112%;
-  font-weight: 700;
-  font-size: 19px;
-}
-
-.strip time,
-.strip .when {
-  order: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.strip .d {
-  font-stretch: 62%;
-  font-weight: 800;
-  font-size: 44px;
-  line-height: 0.9;
-  font-variant-numeric: tabular-nums;
-}
-
-.strip .m {
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.season-notes {
-  display: grid;
-  gap: 12px 64px;
-  max-width: 1180px;
-  margin-top: 28px;
-  color: var(--ink-soft);
-}
-
-.season-notes p {
-  max-width: 56ch;
-}
-
-/* ---------- Draft ---------- */
-
-.draft {
-  display: grid;
-  gap: 48px;
-  background: var(--card);
-}
-
-.draft-copy {
-  display: grid;
-  gap: 18px;
-  max-width: 58ch;
-}
-
-.draft-copy h2 {
-  margin-bottom: 6px;
-}
-
-.board {
-  max-width: 560px;
-}
-
-.board-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: max-content repeat(6, minmax(0, 1fr));
-  gap: 4px;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-
-.board-grid > span {
-  position: relative;
-  z-index: 1;
-  padding: 7px 0;
-  text-align: center;
-}
-
-/* The pen line traces the snake under the pick numbers. */
-.snake {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  color: var(--pen);
-}
-
-.snake-line {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.board-grid .col {
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-.board-grid .corner,
-.board-grid .row {
-  padding-right: 8px;
-  text-align: right;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-.board-grid .pick {
-  display: grid;
-  place-items: center;
-  padding: 4px 0;
-}
-
-.board-grid .pick b {
-  display: grid;
-  place-items: center;
-  width: 2.3em;
-  height: 2.3em;
-  border: 1.5px solid #cdbf9f;
-  border-radius: 50%;
-  background: var(--bone);
-  font-weight: 650;
-}
-
-.board-grid .pick.first b {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bone);
-}
-
-.board figcaption,
-.night-fig figcaption {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-/* ---------- One match night ---------- */
-
-.night-fig {
-  max-width: 1180px;
-  margin-top: 32px;
-}
-
-.night-fig img {
-  width: 100%;
-  height: auto;
-  background: var(--ink);
-}
-
-.night-copy {
-  display: grid;
-  gap: 14px 64px;
-  max-width: 1180px;
-  margin-top: 30px;
-  font-size: clamp(18px, 1.7vw, 20px);
-  line-height: 1.5;
-}
-
-.night-copy p {
-  max-width: 46ch;
-}
-
-/* ---------- Fee ---------- */
-
-.fee {
-  display: grid;
-  gap: 24px;
-  align-items: start;
-  border-top: 3px solid var(--ink);
-}
-
-.fee h2 {
-  font-stretch: 125%;
-  font-weight: 900;
-  font-size: clamp(96px, 17vw, 196px);
-  line-height: 0.82;
-  letter-spacing: -0.04em;
-}
-
-.fee-copy {
-  display: grid;
-  gap: 16px;
-  max-width: 56ch;
-}
-
-.subs a {
-  font-weight: 600;
-}
-
-/* ---------- Commissioner ---------- */
-
-.note {
-  background: var(--card);
-}
-
-.note-copy {
-  display: grid;
-  gap: 16px;
-  max-width: 54ch;
-  font-size: clamp(19px, 2vw, 22px);
-  line-height: 1.5;
-}
-
-.signed {
-  display: grid;
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--ink-soft);
-}
-
-.signed .name {
-  font-stretch: 112%;
-  font-weight: 750;
-  font-size: 20px;
-  color: var(--ink);
-}
-
 /* ---------- Title sponsor ----------
-   Siux's own colours are black and white, so the band is black with the
-   logo knocked out in bone. It sits straight under the blue court. */
+   Siux's own colours are black and white, so the band is black with the logo
+   knocked out in white. */
 
 .sponsor {
-  padding: clamp(44px, 7vw, 84px) var(--gutter) clamp(40px, 6vw, 72px);
+  padding: clamp(44px, 6vw, 80px) var(--pad) clamp(36px, 5vw, 64px);
   background: #000;
-  color: var(--bone);
-}
-
-.sponsor :focus-visible {
-  outline-color: var(--marigold);
+  color: var(--line);
 }
 
 .sponsor-top {
@@ -664,13 +307,13 @@ h1 {
 
 .sponsor-logo {
   display: block;
-  width: min(100%, clamp(240px, 46vw, 620px));
+  width: min(100%, clamp(240px, 44vw, 600px));
 }
 
 .sponsor-logo img {
   width: 100%;
   height: auto;
-  filter: invert(1) sepia(0.12) brightness(0.97);
+  filter: invert(1);
 }
 
 .sponsor h2 {
@@ -696,7 +339,7 @@ h1 {
   gap: 6px;
   align-content: start;
   padding: 18px 0 20px;
-  border-top: 2px solid var(--bone);
+  border-top: 2px solid var(--line);
 }
 
 .sponsor-gives b {
@@ -711,18 +354,441 @@ h1 {
   max-width: 18ch;
   font-size: 16px;
   line-height: 1.35;
-  color: rgba(242, 237, 226, 0.78);
+  color: rgba(244, 245, 242, 0.8);
 }
 
+/* ---------- Sections below ---------- */
+
+.season,
+.draft,
+.night,
+.fee,
+.note,
+.partners {
+  padding: clamp(52px, 7vw, 88px) var(--pad);
+}
+
+.season h2,
+.draft h2,
+.night h2,
+.partners h2 {
+  font-stretch: 125%;
+  font-size: clamp(32px, 4.4vw, 56px);
+}
+
+/* ---------- Season ---------- */
+
+.season-head {
+  display: grid;
+  gap: 18px;
+}
+
+.season-head p {
+  max-width: 62ch;
+}
+
+/* The season on one strip: seven dates under one ink rule. Phones stack them. */
+.strip {
+  display: grid;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--ink);
+}
+
+.strip li {
+  display: grid;
+  grid-template-columns: 9.6rem 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.strip .what {
+  order: 2;
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.strip time,
+.strip .when {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+}
+
+.strip .d {
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.strip .m {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.strip .w {
+  flex-basis: 100%;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* The first date of the season to play: Round 1 gets the court's blue. */
+.strip li:nth-child(2) .d {
+  color: var(--court);
+}
+
+.season-notes {
+  display: grid;
+  gap: 12px 64px;
+  margin-top: 28px;
+  color: var(--ink-soft);
+}
+
+.season-notes p {
+  max-width: 56ch;
+}
+
+/* ---------- Draft ---------- */
+
+.draft {
+  display: grid;
+  gap: 48px;
+  background: var(--pale);
+}
+
+.draft-copy {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  max-width: 58ch;
+}
+
+.draft-copy h2 {
+  margin-bottom: 6px;
+}
+
+.board {
+  width: 100%;
+  max-width: 640px;
+}
+
+.board-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  font-size: clamp(13px, 1.25vw, 17px);
+  font-variant-numeric: tabular-nums;
+}
+
+.board-grid > span {
+  position: relative;
+  z-index: 1;
+  padding: 7px 0;
+  text-align: center;
+}
+
+/* The line traces the snake under the pick numbers. */
+.snake {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--court);
+}
+
+.snake-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.board-grid .col {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.board-grid .corner,
+.board-grid .row {
+  padding-right: 10px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.board-grid .pick {
+  display: grid;
+  place-items: center;
+  padding: 5px 0;
+}
+
+.board-grid .pick b {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  height: 2.4em;
+  border: 2px solid var(--court);
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+}
+
+.board-grid .pick.first b {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--line);
+}
+
+.board figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- One match day ----------
+   The drawing has its own near-black ground, so the section takes the same. */
+
+.night {
+  background: #111;
+  color: var(--line);
+}
+
+.night-fig {
+  margin: 28px calc(-1 * var(--pad)) 0;
+}
+
+.night-fig img {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.night-fig figcaption {
+  padding: 10px var(--pad) 0;
+  font-size: 14px;
+  color: rgba(244, 245, 242, 0.72);
+}
+
+.night-copy {
+  display: grid;
+  gap: 0 40px;
+  margin-top: 36px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.night-copy p {
+  padding: 16px 0 18px;
+  border-top: 2px solid rgba(244, 245, 242, 0.85);
+}
+
+/* ---------- Fee ---------- */
+
+.fee {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.fee h2 {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(96px, 17vw, 220px);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--court);
+}
+
+.fee-copy {
+  display: grid;
+  gap: 16px;
+  max-width: 58ch;
+}
+
+.subs a {
+  font-weight: 600;
+}
+
+/* ---------- Commissioner ---------- */
+
+.note {
+  display: grid;
+  gap: 28px;
+  background: var(--pale);
+}
+
+.note-lead {
+  max-width: 22ch;
+  font-stretch: 112%;
+  font-weight: 750;
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.note-copy {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  max-width: 52ch;
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.5;
+}
+
+.signed {
+  display: grid;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.signed .name {
+  font-stretch: 112%;
+  font-weight: 750;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* ---------- Partners and footer ---------- */
+
+.partners {
+  display: grid;
+  gap: 20px;
+  background: var(--ink);
+  color: var(--line);
+}
+
+.partners-copy {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.partners p {
+  max-width: 48ch;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 28px var(--pad) 40px;
+  background: var(--ink);
+  color: rgba(244, 245, 242, 0.75);
+  font-size: 15px;
+  border-top: 1px solid rgba(244, 245, 242, 0.15);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 349px) {
+  .brand span {
+    max-width: 3.4em;
+    line-height: 1.1;
+  }
+}
+
+@media (min-width: 350px) {
+  .brand {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 599px) {
+  .masthead-link {
+    display: block;
+    max-width: 6.2em;
+    text-align: right;
+    line-height: 1.25;
+  }
+}
+
+/* ---------- Tablets and up ----------
+   The picture runs the full width with the headline painted on the dark ground
+   in front of the court. It is never taller than 16:9, so it only ever crops
+   top and bottom and the court always sits clear of the headline. */
+
 @media (min-width: 760px) {
-  .sponsor-top {
-    grid-template-columns: auto 1fr;
-    gap: 48px;
+  .masthead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 28px;
+    background: linear-gradient(to bottom, rgba(4, 7, 15, 0.8), rgba(4, 7, 15, 0));
   }
 
-  .sponsor h2 {
-    justify-self: end;
-    text-align: right;
+  .brand {
+    gap: 12px;
+    font-size: 19px;
+  }
+
+  .title-sponsor {
+    padding-left: 16px;
+  }
+
+  .title-sponsor img {
+    height: 30px;
+  }
+
+  .masthead-link {
+    font-size: 16px;
+  }
+
+  .hero-art {
+    aspect-ratio: auto;
+    height: max(380px, min(68svh, 56.25vw));
+  }
+
+  .hero-art img {
+    object-position: 50% 40%;
+  }
+
+  .hero-top::after {
+    height: 46%;
+    background: linear-gradient(to top, rgba(4, 7, 15, 0.55), rgba(4, 7, 15, 0));
+  }
+
+  h1 {
+    position: absolute;
+    left: 0;
+    bottom: clamp(20px, 4vw, 48px);
+    margin: 0;
+    padding: 0 0 0 var(--pad);
+    font-size: clamp(3rem, 7.2vw, 7.25rem);
+  }
+
+  .join {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 40px;
+    padding-top: 30px;
+    padding-bottom: 34px;
+  }
+
+  .join-act {
+    grid-column: 1 / -1;
   }
 
   .sponsor-gives {
@@ -733,88 +799,14 @@ h1 {
   .sponsor-gives b {
     font-size: clamp(26px, 3.2vw, 52px);
   }
-}
 
-/* ---------- Partners and footer ---------- */
-
-.partners {
-  background: var(--ink);
-  color: var(--bone);
-}
-
-.partners p {
-  margin-top: 18px;
-  max-width: 54ch;
-}
-
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  padding: 28px var(--gutter) 40px;
-  background: var(--ink);
-  color: rgba(242, 237, 226, 0.75);
-  font-size: 15px;
-  border-top: 1px solid rgba(242, 237, 226, 0.15);
-}
-
-/* ---------- Phones ---------- */
-
-/* The masthead keeps a way to the sign-up, set on two lines so it fits. */
-@media (max-width: 599px) {
-  .night-fig {
-    margin-left: calc(-1 * var(--gutter));
-    margin-right: calc(-1 * var(--gutter));
-  }
-
-  .night-fig figcaption {
-    padding: 0 var(--gutter);
-  }
-
-
-  .brand {
-    gap: 10px;
-    font-size: 17px;
-  }
-
-  .masthead {
-    gap: 12px;
-  }
-
-  .title-sponsor {
-    padding-left: 12px;
-  }
-
-  .title-sponsor img {
-    height: 24px;
-  }
-}
-
-@media (min-width: 350px) and (max-width: 599px) {
-  .brand {
-    white-space: nowrap;
-  }
-
-  .masthead-link {
-    display: block;
-    max-width: 6.2em;
-    text-align: right;
-    line-height: 1.25;
-    font-size: 15px;
-  }
-}
-
-/* ---------- Tablets and up ---------- */
-
-@media (min-width: 760px) {
   .strip {
     grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 
   .strip li {
     display: block;
-    padding: 14px 10px 6px 14px;
+    padding: 14px 10px 8px 14px;
     border-bottom: 0;
     border-left: 1px solid var(--rule);
   }
@@ -831,12 +823,15 @@ h1 {
   }
 
   .strip .d {
-    font-size: clamp(40px, 4.8vw, 62px);
+    font-size: clamp(40px, 5.6vw, 84px);
   }
 
-  .season-notes,
+  .season-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .night-copy {
-    grid-template-columns: repeat(2, minmax(0, 558px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .fee {
@@ -847,137 +842,53 @@ h1 {
   .fee-copy {
     padding-top: 12px;
   }
-
 }
 
-/* Tablets and small laptops: the pitch and the sign-up on the left, the photo
-   on the right running off the court, AUSTIN painted across the top. */
-@media (min-width: 760px) and (max-width: 1179px) {
-  .court-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
-    grid-template-areas:
-      "paint paint"
-      "hook photo"
-      "join photo";
-    column-gap: 48px;
-    row-gap: 28px;
-    align-items: start;
-    padding-bottom: 56px;
+@media (min-width: 1000px) {
+  .sponsor-top {
+    grid-template-columns: auto 1fr;
+    gap: 48px;
   }
 
-  .hook::after {
-    display: none;
+  .sponsor h2 {
+    justify-self: end;
+    text-align: right;
   }
 
-  .paint-top {
-    font-size: 112px;
-  }
-
-  h1 {
-    font-size: clamp(3.1rem, 7vw, 5rem);
-  }
-
-  .court-photo {
-    position: relative;
-    align-self: stretch;
-    min-height: 440px;
-    margin: -28px calc(-1 * var(--gutter)) -56px 0;
-  }
-
-  .court-photo img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-
-/* The sections below the court share one pair of columns. */
-@media (min-width: 1040px) {
   .draft,
-  .fee {
-    grid-template-columns: repeat(2, minmax(0, 558px));
+  .note {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 64px;
     align-items: start;
   }
+
+  .board {
+    justify-self: end;
+  }
+
+  .night-copy {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .fee {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+  }
+
+  .partners {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 64px;
+    align-items: end;
+  }
 }
 
-/* Wide screens: the court turns landscape. The pitch sits above the centre
-   line and the sign-up below it. The photo fills the far half, AUSTIN at both ends. */
 @media (min-width: 1180px) {
-  .court-inner {
-    grid-template-columns: 15.25% 1fr 1fr 15.25%;
-    grid-template-rows: 1fr 1fr;
-    grid-template-areas:
-      ".  hook photo ."
-      ".  join photo .";
-    gap: 0;
-    padding: 0;
-    min-height: max(620px, calc(100vh - 70px));
-  }
-
-  .hook {
-    align-self: end;
-    padding: 40px 40px 30px 36px;
-  }
-
-  .hook::after {
-    display: none;
-  }
-
-  h1 {
-    font-stretch: 118%;
-    font-size: clamp(3.2rem, min(6vw, 11.5vh), 7rem);
-  }
-
-  .lede {
-    max-width: 36ch;
-    font-size: clamp(18px, 1.45vw, 21px);
-  }
-
   .join {
-    align-self: start;
-    max-width: none;
-    padding: 28px 40px 36px 36px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) max-content;
+    align-items: start;
   }
 
-  .paint-top {
-    display: none;
-  }
-
-  .court-photo {
-    position: relative;
-    margin: 0 0 0 3px;
-  }
-
-  .court-photo img {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-
-@media (max-width: 1179px) {
-  .court-lines,
-  .court-paint {
-    display: none;
-  }
-}
-
-/* Phones turned sideways: a smaller AUSTIN and headline, so the pitch shows. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .paint-top {
-    font-size: 18vh;
-  }
-
-  h1 {
-    font-size: 15vh;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .join-act {
+    grid-column: auto;
   }
 }
