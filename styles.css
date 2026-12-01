@@ -125,6 +125,30 @@ p {
   display: block;
 }
 
+.title-sponsor {
+  display: grid;
+  gap: 4px;
+  margin-right: auto;
+  padding-left: 16px;
+  border-left: 2px solid var(--ink);
+  text-decoration: none;
+}
+
+.ts-label {
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.title-sponsor img {
+  width: auto;
+  height: 22px;
+}
+
 .masthead-link {
   font-weight: 600;
   font-size: 16px;
@@ -728,6 +752,33 @@ h1 {
   .brand {
     gap: 10px;
     font-size: 17px;
+  }
+
+  .masthead {
+    gap: 12px;
+  }
+
+  .title-sponsor {
+    padding-left: 10px;
+  }
+
+  .ts-label {
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  .title-sponsor img {
+    height: 16px;
+  }
+
+  .ts-label {
+    max-width: 7em;
+  }
+}
+
+@media (min-width: 350px) and (max-width: 599px) {
+  .brand {
+    white-space: nowrap;
   }
 
   .masthead-link {
