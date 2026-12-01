@@ -126,27 +126,15 @@ p {
 }
 
 .title-sponsor {
-  display: grid;
-  gap: 4px;
+  display: block;
   margin-right: auto;
   padding-left: 16px;
   border-left: 2px solid var(--ink);
-  text-decoration: none;
-}
-
-.ts-label {
-  font-stretch: 112%;
-  font-weight: 700;
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
 }
 
 .title-sponsor img {
   width: auto;
-  height: 22px;
+  height: 30px;
 }
 
 .masthead-link {
@@ -391,7 +379,6 @@ h1 {
 .night,
 .fee,
 .note,
-.sponsor,
 .partners {
   padding: 72px var(--gutter);
 }
@@ -655,59 +642,96 @@ h1 {
   color: var(--ink);
 }
 
-/* ---------- Presenting sponsor ---------- */
+/* ---------- Title sponsor ----------
+   Siux's own colours are black and white, so the band is black with the
+   logo knocked out in bone. It sits straight under the blue court. */
 
 .sponsor {
+  padding: clamp(44px, 7vw, 84px) var(--gutter) clamp(40px, 6vw, 72px);
+  background: #000;
+  color: var(--bone);
+}
+
+.sponsor :focus-visible {
+  outline-color: var(--marigold);
+}
+
+.sponsor-top {
   display: grid;
-  gap: 28px;
-  align-items: start;
-  border-top: 3px solid var(--ink);
+  gap: 22px;
+  align-items: end;
+}
+
+.sponsor-logo {
+  display: block;
+  width: min(100%, clamp(240px, 46vw, 620px));
+}
+
+.sponsor-logo img {
+  width: 100%;
+  height: auto;
+  filter: invert(1) sepia(0.12) brightness(0.97);
 }
 
 .sponsor h2 {
-  font-stretch: 112%;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+  max-width: 16ch;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
 
-.sponsor-mark a {
-  display: inline-block;
-  margin-top: 14px;
-}
-
-.sponsor-mark img {
-  width: clamp(190px, 28vw, 280px);
-  height: auto;
-}
-
-.sponsor-copy {
-  max-width: 56ch;
-}
-
-.sponsor-copy ul {
-  margin: 16px 0 0;
+.sponsor-gives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: clamp(32px, 5vw, 56px) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule);
 }
 
-.sponsor-copy li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
+.sponsor-gives li {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 18px 0 20px;
+  border-top: 2px solid var(--bone);
 }
 
-.sponsor-copy b {
-  font-stretch: 112%;
-  font-weight: 750;
+.sponsor-gives b {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(21px, 6.4vw, 26px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.sponsor-gives span {
+  max-width: 18ch;
+  font-size: 16px;
+  line-height: 1.35;
+  color: rgba(242, 237, 226, 0.78);
 }
 
 @media (min-width: 760px) {
-  .sponsor {
-    grid-template-columns: minmax(220px, 1fr) 2fr;
+  .sponsor-top {
+    grid-template-columns: auto 1fr;
     gap: 48px;
+  }
+
+  .sponsor h2 {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .sponsor-gives {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+
+  .sponsor-gives b {
+    font-size: clamp(26px, 3.2vw, 52px);
   }
 }
 
@@ -759,20 +783,11 @@ h1 {
   }
 
   .title-sponsor {
-    padding-left: 10px;
-  }
-
-  .ts-label {
-    font-size: 9px;
-    letter-spacing: 0.04em;
+    padding-left: 12px;
   }
 
   .title-sponsor img {
-    height: 16px;
-  }
-
-  .ts-label {
-    max-width: 7em;
+    height: 24px;
   }
 }
 
